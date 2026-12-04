@@ -1,0 +1,26 @@
+# Arm Care Passport
+
+A pitch-count log owned by a youth pitcher's family, not the team. Parents log every outing (travel, school, rec, showcases) in seconds, and the app answers one question: **"Can my kid pitch today, and how many pitches?"**
+
+Native iOS (SwiftUI + SwiftData, iOS 17+). Apple frameworks only: no backend, no accounts, no third-party SDKs. Works fully offline, and all data stays on the phone.
+
+> Limits come from MLB / USA Baseball [Pitch Smart](https://www.mlb.com/pitch-smart) recommendations. They are not medical advice, leagues may have stricter mandatory rules, and any arm pain means stop and see a doctor.
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `Packages/PitchRules` | Pure Swift rules engine plus tests. The numbers live in `Sources/PitchRules/Rules/pitchsmart.json`. |
+| `ArmCarePassport/` | The app: `Models` (SwiftData), `Services`, `Features` (one folder per screen), `Shared`. |
+| `ArmCarePassportTests/` | App tests (models, services). |
+| `scripts/test.sh` | Runs the rules tests, then the app tests in the iPhone simulator. |
+
+## Running
+
+Open `ArmCarePassport.xcodeproj` in Xcode 26 and run the `ArmCarePassport` scheme. Run `./scripts/test.sh` for all tests.
+
+Debug builds accept these launch arguments: `-demo` (sample players, skips onboarding) and `-openLog` (opens the Log Outing sheet).
+
+## Editing the rules
+
+Edit `pitchsmart.json` and bump `version`. The 12-month innings limits for ages 9–14 and 19–22 are still `null` with a `"todo"` note. `RuleTableTests` checks the JSON against the published table, so update the test when you change the numbers.

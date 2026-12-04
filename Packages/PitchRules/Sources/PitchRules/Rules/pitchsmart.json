@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "id": "pitchsmart-baseball",
+  "name": "Pitch Smart (MLB / USA Baseball)",
+  "source": "https://www.mlb.com/pitch-smart",
+  "sport": "baseball",
+  "hasLimits": true,
+  "countedOutingTypes": ["game", "showcase"],
+  "maxConsecutiveGameDays": 2,
+  "notes": "Pitch Smart recommendations for game pitches. Not medical advice. Leagues may have stricter mandatory rules.",
+  "ageGroups": [
+    {
+      "id": "7-8",
+      "label": "Ages 7-8",
+      "minAge": 7,
+      "maxAge": 8,
+      "dailyMax": 50,
+      "rest": [
+        { "minPitches": 1,  "maxPitches": 20, "days": 0 },
+        { "minPitches": 21, "maxPitches": 35, "days": 1 },
+        { "minPitches": 36, "maxPitches": 50, "days": 2 }
+      ],
+      "inningsPer12Months": 60
+    },
+    {
+      "id": "9-10",
+      "label": "Ages 9-10",
+      "minAge": 9,
+      "maxAge": 10,
+      "dailyMax": 75,
+      "rest": [
+        { "minPitches": 1,  "maxPitches": 20, "days": 0 },
+        { "minPitches": 21, "maxPitches": 35, "days": 1 },
+        { "minPitches": 36, "maxPitches": 50, "days": 2 },
+        { "minPitches": 51, "maxPitches": 65, "days": 3 },
+        { "minPitches": 66, "maxPitches": null, "days": 4 }
+      ],
+      "inningsPer12Months": null,
+      "todo": "TODO: fill in the 12-month innings limit from https://www.mlb.com/pitch-smart"
+    },
+    {
+      "id": "11-12",
+      "label": "Ages 11-12",
+      "minAge": 11,
+      "maxAge": 12,
+      "dailyMax": 85,
+      "rest": [
+        { "minPitches": 1,  "maxPitches": 20, "days": 0 },
+        { "minPitches": 21, "maxPitches": 35, "days": 1 },
+        { "minPitches": 36, "maxPitches": 50, "days": 2 },
+        { "minPitches": 51, "maxPitches": 65, "days": 3 },
+        { "minPitches": 66, "maxPitches": null, "days": 4 }
+      ],
+      "inningsPer12Months": null,
+      "todo": "TODO: fill in the 12-month innings limit from https://www.mlb.com/pitch-smart"
+    },
+    {
+      "id": "13-14",
+      "label": "Ages 13-14",
+      "minAge": 13,
+      "maxAge": 14,
+      "dailyMax": 95,
+      "rest": [
+        { "minPitches": 1,  "maxPitches": 20, "days": 0 },
+        { "minPitches": 21, "maxPitches": 35, "days": 1 },
+        { "minPitches": 36, "maxPitches": 50, "days": 2 },
+        { "minPitches": 51, "maxPitches": 65, "days": 3 },
+        { "minPitches": 66, "maxPitches": null, "days": 4 }
+      ],
+      "inningsPer12Months": null,
+      "todo": "TODO: fill in the 12-month innings limit from https://www.mlb.com/pitch-smart"
+    },
+    {
+      "id": "15-16",
+      "label": "Ages 15-16",
+      "minAge": 15,
+      "maxAge": 16,
+      "dailyMax": 95,
+      "rest": [
+        { "minPitches": 1,  "maxPitches": 30, "days": 0 },
+        { "minPitches": 31, "maxPitches": 45, "days": 1 },
+        { "minPitches": 46, "maxPitches": 60, "days": 2 },
+        { "minPitches": 61, "maxPitches": 75, "days": 3 },
+        { "minPitches": 76, "maxPitches": null, "days": 4 }
+      ],
+      "inningsPer12Months": 100
+    },
+    {
+      "id": "17-18",
+      "label": "Ages 17-18",
+      "minAge": 17,
+      "maxAge": 18,
+      "dailyMax": 105,
+      "rest": [
+        { "minPitches": 1,  "maxPitches": 30, "days": 0 },
+        { "minPitches": 31, "maxPitches": 45, "days": 1 },
+        { "minPitches": 46, "maxPitches": 60, "days": 2 },
+        { "minPitches": 61, "maxPitches": 80, "days": 3 },
+        { "minPitches": 81, "maxPitches": null, "days": 4 }
+      ],
+      "inningsPer12Months": 100
+    },
+    {
+      "id": "19-22",
+      "label": "Ages 19-22",
+      "minAge": 19,
+      "maxAge": 22,
+      "dailyMax": 120,
+      "rest": [
+        { "minPitches": 1,   "maxPitches": 30,  "days": 0 },
+        { "minPitches": 31,  "maxPitches": 45,  "days": 1 },
+        { "minPitches": 46,  "maxPitches": 60,  "days": 2 },
+        { "minPitches": 61,  "maxPitches": 80,  "days": 3 },
+        { "minPitches": 81,  "maxPitches": 105, "days": 4 },
+        { "minPitches": 106, "maxPitches": null, "days": 5 }
+      ],
+      "inningsPer12Months": null,
+      "todo": "TODO: fill in the 12-month innings limit from https://www.mlb.com/pitch-smart"
+    }
+  ]
+}

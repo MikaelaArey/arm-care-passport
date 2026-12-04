@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "id": "softball-default",
+  "name": "Softball (no official limits)",
+  "source": null,
+  "sport": "softball",
+  "hasLimits": false,
+  "countedOutingTypes": ["game", "showcase"],
+  "maxConsecutiveGameDays": null,
+  "notes": "No official limits - set your own by creating a custom rule set.",
+  "ageGroups": []
+}
