@@ -11,7 +11,7 @@ struct HomeView: View {
     @State private var today = DayStamp.today()
     @State private var loggingFor: Player?
     @State private var playerSheet: PlayerSheet?
-    @State private var path: [Player] = []
+    @State private var path = NavigationPath()
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -42,6 +42,11 @@ struct HomeView: View {
             .navigationTitle("Arm Care")
             .navigationDestination(for: Player.self) { player in
                 PlayerDetailView(player: player, today: today)
+            }
+            .navigationDestination(for: HomeRoute.self) { route in
+                switch route {
+                case .ruleSets: RuleSetListView()
+                }
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -80,12 +85,17 @@ struct HomeView: View {
             }
             #if DEBUG
             .onAppear {
-                if DemoData.openLogOnLaunch, loggingFor == nil { loggingFor = players.first }
-                if DemoData.openPlayerOnLaunch, path.isEmpty, let first = players.first { path = [first] }
+                if DemoData.openLogOnLaunch { loggingFor = players.first }
+                if DemoData.openPlayerOnLaunch, let first = players.first { path.append(first) }
+                if DemoData.openRulesOnLaunch { path.append(HomeRoute.ruleSets) }
             }
             #endif
         }
     }
+}
+
+enum HomeRoute: Hashable {
+    case ruleSets
 }
 
 enum PlayerSheet: Identifiable {

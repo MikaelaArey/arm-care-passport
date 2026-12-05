@@ -58,6 +58,11 @@ public struct DayStamp: Hashable, Comparable, Codable, Sendable, CustomStringCon
         calendar.date(from: DateComponents(year: year, month: month, day: day))!
     }
 
+    /// 1 = Sunday ... 7 = Saturday (Gregorian).
+    public var weekday: Int {
+        Self.utcCalendar.component(.weekday, from: utcDate!)
+    }
+
     public static func < (lhs: DayStamp, rhs: DayStamp) -> Bool {
         (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
     }
@@ -99,6 +104,18 @@ public struct MonthStamp: Hashable, Comparable, Sendable {
 
     public init(_ day: DayStamp) {
         self.init(year: day.year, month: day.month)
+    }
+
+    public var firstDay: DayStamp {
+        DayStamp(year: year, month: month, day: 1)
+    }
+
+    public var numberOfDays: Int {
+        firstDay.days(until: adding(months: 1).firstDay)
+    }
+
+    public func contains(_ day: DayStamp) -> Bool {
+        day.year == year && day.month == month
     }
 
     public func adding(months: Int) -> MonthStamp {

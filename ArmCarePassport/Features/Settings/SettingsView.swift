@@ -5,6 +5,15 @@ struct SettingsView: View {
         List {
             Section {
                 NavigationLink {
+                    RuleSetListView()
+                } label: {
+                    Label("Rule Sets", systemImage: "list.number")
+                }
+            } footer: {
+                Text("Make your own rules, for example your league's mandatory limits.")
+            }
+            Section {
+                NavigationLink {
                     AboutView()
                 } label: {
                     Label("About & Safety", systemImage: "info.circle")

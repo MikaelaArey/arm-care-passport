@@ -11,6 +11,7 @@ struct PlayerDetailView: View {
     @State private var editingPlayer = false
     @State private var logging = false
     @State private var editingOuting: Outing?
+    @State private var showingHistory = false
 
     var body: some View {
         // The player can be deleted from the Edit sheet while this page is still on screen.
@@ -57,6 +58,14 @@ struct PlayerDetailView: View {
         .sheet(item: $editingOuting) { outing in
             LogOutingView(player: player, editing: outing)
         }
+        .navigationDestination(isPresented: $showingHistory) {
+            HistoryView(player: player, today: today)
+        }
+        #if DEBUG
+        .onAppear {
+            if DemoData.openHistoryOnLaunch { showingHistory = true }
+        }
+        #endif
     }
 
     private func header(_ status: PlayerStatus) -> some View {
@@ -82,8 +91,13 @@ struct PlayerDetailView: View {
     @ViewBuilder
     private var recentOutings: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Recent outings")
-                .font(.title3.weight(.bold))
+            HStack {
+                Text("Recent outings")
+                    .font(.title3.weight(.bold))
+                Spacer()
+                Button("History") { showingHistory = true }
+                    .font(.headline)
+            }
             if player.outings.isEmpty {
                 Text("No outings logged yet.")
                     .foregroundStyle(.secondary)
@@ -236,27 +250,14 @@ private struct SeasonSection: View {
             Text("\(String(year)) season")
                 .font(.title3.weight(.bold))
             HStack {
-                stat("\(totals.pitches)", "pitches")
-                stat(totals.inningsText, "innings")
-                stat("\(totals.outings)", "outings")
+                StatView(value: "\(totals.pitches)", label: "pitches")
+                StatView(value: totals.inningsText, label: "innings")
+                StatView(value: "\(totals.outings)", label: "outings")
             }
             Text("All outing types.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
         .cardStyle()
-    }
-
-    private func stat(_ value: String, _ label: String) -> some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(.system(.title, design: .rounded).weight(.bold))
-                .monospacedDigit()
-            Text(label)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
     }
 }

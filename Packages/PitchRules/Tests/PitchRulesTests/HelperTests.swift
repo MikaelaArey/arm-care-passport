@@ -30,6 +30,16 @@ struct DayStampTests {
         #expect(DayStamp(stamp.date(in: tokyo), calendar: tokyo) == stamp)
     }
 
+    @Test func weekdayAndMonthLength() {
+        #expect(DayStamp(year: 2026, month: 12, day: 3).weekday == 5) // Thursday
+        #expect(DayStamp(year: 2026, month: 3, day: 1).weekday == 1)  // Sunday
+        #expect(MonthStamp(year: 2028, month: 2).numberOfDays == 29)
+        #expect(MonthStamp(year: 2026, month: 2).numberOfDays == 28)
+        #expect(MonthStamp(year: 2026, month: 12).numberOfDays == 31)
+        #expect(MonthStamp(year: 2026, month: 12).contains(DayStamp(year: 2026, month: 12, day: 31)))
+        #expect(!MonthStamp(year: 2026, month: 12).contains(DayStamp(year: 2027, month: 12, day: 1)))
+    }
+
     @Test func codableAsString() throws {
         let data = try JSONEncoder().encode([DayStamp(year: 2026, month: 5, day: 4)])
         #expect(String(decoding: data, as: UTF8.self) == "[\"2026-05-04\"]")

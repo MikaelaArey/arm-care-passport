@@ -19,7 +19,7 @@ Native iOS (SwiftUI + SwiftData, iOS 17+). Apple frameworks only: no backend, no
 
 Open `ArmCarePassport.xcodeproj` in Xcode 26 and run the `ArmCarePassport` scheme. Run `./scripts/test.sh` for all tests.
 
-Debug builds accept these launch arguments: `-demo` (sample players, skips onboarding) and `-openLog` (opens the Log Outing sheet).
+Debug builds accept these launch arguments: `-demo` (sample players, skips onboarding), plus `-openLog`, `-openPlayer`, `-openHistory` and `-openRules` to jump straight to a screen.
 
 ## Editing the rules
 

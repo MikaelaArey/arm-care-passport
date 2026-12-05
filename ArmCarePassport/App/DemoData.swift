@@ -7,9 +7,23 @@ import PitchRules
 ///   -demo     replace all data with two sample players and skip onboarding
 ///   -openLog  open the Log Outing sheet for the first player
 ///   -openPlayer  open the first player's detail page
+///   -openHistory open the first player's history
+///   -openRules   open the rule sets list
 enum DemoData {
-    static var openLogOnLaunch: Bool { ProcessInfo.processInfo.arguments.contains("-openLog") }
-    static var openPlayerOnLaunch: Bool { ProcessInfo.processInfo.arguments.contains("-openPlayer") }
+    /// Each shortcut fires once per launch, so going back doesn't reopen the page.
+    @MainActor static var openLogOnLaunch: Bool { once("-openLog") }
+    @MainActor static var openPlayerOnLaunch: Bool { once("-openPlayer") || once("-openHistory", key: "player") }
+    @MainActor static var openHistoryOnLaunch: Bool { once("-openHistory") }
+    @MainActor static var openRulesOnLaunch: Bool { once("-openRules") }
+
+    @MainActor private static var used = Set<String>()
+
+    @MainActor private static func once(_ argument: String, key: String? = nil) -> Bool {
+        let key = key ?? argument
+        guard ProcessInfo.processInfo.arguments.contains(argument), !used.contains(key) else { return false }
+        used.insert(key)
+        return true
+    }
 
     @MainActor
     static func seedIfRequested(_ container: ModelContainer) {
