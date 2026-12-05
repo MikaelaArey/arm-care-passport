@@ -4,14 +4,17 @@ import PitchRules
 
 struct HomeView: View {
     @Environment(Entitlements.self) private var entitlements
+    @Environment(\.scenePhase) private var scenePhase
     @Query(sort: \Player.createdAt) private var players: [Player]
     @Query private var customSets: [CustomRuleSet]
 
+    @State private var today = DayStamp.today()
     @State private var loggingFor: Player?
     @State private var playerSheet: PlayerSheet?
+    @State private var path: [Player] = []
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Group {
                 if players.isEmpty {
                     ContentUnavailableView {
@@ -27,9 +30,8 @@ struct HomeView: View {
                         LazyVStack(spacing: 16) {
                             ForEach(players) { player in
                                 PlayerCard(player: player,
-                                           ruleSet: RuleSets.resolve(for: player, custom: customSets),
-                                           onLog: { loggingFor = player },
-                                           onEdit: { playerSheet = .edit(player) })
+                                           status: PlayerStatus(player: player, customSets: customSets, today: today),
+                                           onLog: { loggingFor = player })
                             }
                         }
                         .padding()
@@ -38,6 +40,9 @@ struct HomeView: View {
             }
             .background(Theme.background)
             .navigationTitle("Arm Care")
+            .navigationDestination(for: Player.self) { player in
+                PlayerDetailView(player: player, today: today)
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     NavigationLink {
@@ -60,17 +65,25 @@ struct HomeView: View {
             .sheet(item: $loggingFor) { player in
                 LogOutingView(player: player)
             }
-            #if DEBUG
-            .onAppear {
-                if DemoData.openLogOnLaunch, loggingFor == nil { loggingFor = players.first }
-            }
-            #endif
             .sheet(item: $playerSheet) { sheet in
                 switch sheet {
                 case .new: PlayerEditView(player: nil)
                 case .edit(let player): PlayerEditView(player: player)
                 }
             }
+            // Status depends on the date, so refresh it after midnight or when coming back to the app.
+            .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in
+                today = .today()
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { today = .today() }
+            }
+            #if DEBUG
+            .onAppear {
+                if DemoData.openLogOnLaunch, loggingFor == nil { loggingFor = players.first }
+                if DemoData.openPlayerOnLaunch, path.isEmpty, let first = players.first { path = [first] }
+            }
+            #endif
         }
     }
 }
@@ -87,28 +100,21 @@ enum PlayerSheet: Identifiable {
     }
 }
 
-/// Milestone 2 card: who the player is and their last outing. The status (ready / rest)
-/// is added in milestone 3.
 struct PlayerCard: View {
     let player: Player
-    let ruleSet: RuleSet
+    let status: PlayerStatus
     let onLog: () -> Void
-    let onEdit: () -> Void
-
-    private var lastOuting: Outing? {
-        player.outings.max { ($0.dayKey, $0.createdAt) < ($1.dayKey, $1.createdAt) }
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Button(action: onEdit) {
+            NavigationLink(value: player) {
                 HStack(spacing: 12) {
                     PlayerAvatar(name: player.name, photoData: player.photoData)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(player.name)
                             .font(.title2.weight(.bold))
                             .foregroundStyle(.primary)
-                        Text(subtitle)
+                        Text(PlayerText.subtitle(player, ageGroup: status.ageGroup, today: status.today))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                     }
@@ -119,10 +125,13 @@ struct PlayerCard: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityHint("Edit player")
+            .accessibilityHint("Shows details and history")
 
-            Text(lastOutingText)
+            StatusCardView(summary: status.summary, name: player.firstName, compact: true)
+
+            Text(PlayerText.lastOuting(player, today: status.today))
                 .font(.subheadline)
+                .foregroundStyle(.secondary)
 
             Button(action: onLog) {
                 Label("Log Outing", systemImage: "plus.circle.fill")
@@ -132,18 +141,19 @@ struct PlayerCard: View {
         }
         .cardStyle()
     }
+}
 
-    private var subtitle: String {
-        var parts = ["Age \(player.age())", player.sport.displayName]
-        if let group = player.ageGroup(in: ruleSet) {
-            parts.insert(group.label, at: 1)
-        }
+enum PlayerText {
+    static func subtitle(_ player: Player, ageGroup: AgeGroupRule?, today: DayStamp) -> String {
+        var parts = ["Age \(player.age(on: today))", player.sport.displayName]
+        if let ageGroup { parts.insert(ageGroup.label, at: 1) }
         return parts.joined(separator: " · ")
     }
 
-    private var lastOutingText: String {
-        guard let last = lastOuting else { return "No outings logged yet" }
-        var text = "Last outing: \(last.pitches) pitches \(DayFormat.inSentence(last.day))"
+    static func lastOuting(_ player: Player, today: DayStamp) -> String {
+        let last = player.outings.max { ($0.dayKey, $0.createdAt) < ($1.dayKey, $1.createdAt) }
+        guard let last else { return "No outings logged yet" }
+        var text = "Last outing: \(last.pitches) pitches \(DayFormat.inSentence(last.day, today: today))"
         if !last.teamName.isEmpty { text += " · \(last.teamName)" }
         return text
     }

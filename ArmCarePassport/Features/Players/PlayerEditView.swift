@@ -7,6 +7,7 @@ import PitchRules
 struct PlayerEditView: View {
     let player: Player?
     var onSaved: ((Player) -> Void)? = nil
+    var onDeleted: (() -> Void)? = nil
 
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -174,9 +175,10 @@ struct PlayerEditView: View {
 
     private func delete() {
         guard let player else { return }
+        dismiss()
+        onDeleted?()
         context.delete(player)
         try? context.save()
-        dismiss()
     }
 }
 
