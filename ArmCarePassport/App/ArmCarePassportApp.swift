@@ -3,6 +3,7 @@ import SwiftData
 
 @main
 struct ArmCarePassportApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var entitlements = Entitlements()
     private let container: ModelContainer
 
