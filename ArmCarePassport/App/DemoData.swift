@@ -9,12 +9,16 @@ import PitchRules
 ///   -openPlayer  open the first player's detail page
 ///   -openHistory open the first player's history
 ///   -openRules   open the rule sets list
+///   -openShare   open the first player's share card
+///   -openSettings open Settings
 enum DemoData {
     /// Each shortcut fires once per launch, so going back doesn't reopen the page.
     @MainActor static var openLogOnLaunch: Bool { once("-openLog") }
     @MainActor static var openPlayerOnLaunch: Bool { once("-openPlayer") || once("-openHistory", key: "player") }
     @MainActor static var openHistoryOnLaunch: Bool { once("-openHistory") }
     @MainActor static var openRulesOnLaunch: Bool { once("-openRules") }
+    @MainActor static var openShareOnLaunch: Bool { once("-openShare") }
+    @MainActor static var openSettingsOnLaunch: Bool { once("-openSettings") }
 
     @MainActor private static var used = Set<String>()
 

@@ -12,6 +12,10 @@ struct HomeView: View {
     @State private var loggingFor: Player?
     @State private var playerSheet: PlayerSheet?
     @State private var path = NavigationPath()
+    @State private var sharingFor: Player?
+    @AppStorage(ReminderSettings.restKey) private var remindRestEnds = false
+    @AppStorage(ReminderSettings.dailyKey) private var remindDailyLog = false
+    @AppStorage(ReminderSettings.dailyMinutesKey) private var dailyMinutes = ReminderSettings.defaultDailyMinutes
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -31,7 +35,8 @@ struct HomeView: View {
                             ForEach(players) { player in
                                 PlayerCard(player: player,
                                            status: PlayerStatus(player: player, customSets: customSets, today: today),
-                                           onLog: { loggingFor = player })
+                                           onLog: { loggingFor = player },
+                                           onShare: { sharingFor = player })
                             }
                         }
                         .padding()
@@ -46,6 +51,7 @@ struct HomeView: View {
             .navigationDestination(for: HomeRoute.self) { route in
                 switch route {
                 case .ruleSets: RuleSetListView()
+                case .settings: SettingsView()
                 }
             }
             .toolbar {
@@ -70,6 +76,14 @@ struct HomeView: View {
             .sheet(item: $loggingFor) { player in
                 LogOutingView(player: player)
             }
+            .sheet(item: $sharingFor) { player in
+                ShareStatusView(player: player, today: today)
+            }
+            // Re-plan notifications whenever outings, players or reminder settings change.
+            .task(id: reminderPlan) {
+                await NotificationScheduler.sync(rest: reminderPlan.rest, restEnabled: reminderPlan.restEnabled,
+                                                 dailyMinutes: reminderPlan.dailyMinutes)
+            }
             .sheet(item: $playerSheet) { sheet in
                 switch sheet {
                 case .new: PlayerEditView(player: nil)
@@ -88,14 +102,31 @@ struct HomeView: View {
                 if DemoData.openLogOnLaunch { loggingFor = players.first }
                 if DemoData.openPlayerOnLaunch, let first = players.first { path.append(first) }
                 if DemoData.openRulesOnLaunch { path.append(HomeRoute.ruleSets) }
+                if DemoData.openSettingsOnLaunch { path.append(HomeRoute.settings) }
+                if DemoData.openShareOnLaunch { sharingFor = players.first }
             }
             #endif
         }
     }
 }
 
+private struct ReminderPlan: Hashable {
+    var rest: [RestReminder]
+    var restEnabled: Bool
+    var dailyMinutes: Int?
+}
+
+extension HomeView {
+    private var reminderPlan: ReminderPlan {
+        ReminderPlan(rest: remindRestEnds ? Reminders.restReminders(players: players, customSets: customSets, today: today) : [],
+                     restEnabled: remindRestEnds,
+                     dailyMinutes: remindDailyLog ? dailyMinutes : nil)
+    }
+}
+
 enum HomeRoute: Hashable {
     case ruleSets
+    case settings
 }
 
 enum PlayerSheet: Identifiable {
@@ -114,6 +145,7 @@ struct PlayerCard: View {
     let player: Player
     let status: PlayerStatus
     let onLog: () -> Void
+    let onShare: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -143,11 +175,22 @@ struct PlayerCard: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
 
-            Button(action: onLog) {
-                Label("Log Outing", systemImage: "plus.circle.fill")
+            HStack(spacing: 10) {
+                Button(action: onLog) {
+                    Label("Log Outing", systemImage: "plus.circle.fill")
+                }
+                .buttonStyle(.primary)
+                .accessibilityLabel("Log outing for \(player.firstName)")
+
+                Button(action: onShare) {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.headline)
+                        .frame(width: 50, height: 50)
+                        .background(Theme.brand.opacity(0.15), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                        .foregroundStyle(Theme.brand)
+                }
+                .accessibilityLabel("Share \(player.firstName)'s status")
             }
-            .buttonStyle(.primary)
-            .accessibilityLabel("Log outing for \(player.firstName)")
         }
         .cardStyle()
     }
@@ -161,8 +204,7 @@ enum PlayerText {
     }
 
     static func lastOuting(_ player: Player, today: DayStamp) -> String {
-        let last = player.outings.max { ($0.dayKey, $0.createdAt) < ($1.dayKey, $1.createdAt) }
-        guard let last else { return "No outings logged yet" }
+        guard let last = player.lastOuting else { return "No outings logged yet" }
         var text = "Last outing: \(last.pitches) pitches \(DayFormat.inSentence(last.day, today: today))"
         if !last.teamName.isEmpty { text += " · \(last.teamName)" }
         return text

@@ -54,7 +54,8 @@ struct StatusSummary: Equatable {
 
 /// All status wording. Never call a status "safe"; say "within Pitch Smart guidelines".
 enum StatusText {
-    static func summary(_ status: PlayerStatus) -> StatusSummary {
+    /// `includeSoreness: false` leaves soreness out (used for share cards).
+    static func summary(_ status: PlayerStatus, includeSoreness: Bool = true) -> StatusSummary {
         let today = status.today
         var summary: StatusSummary
 
@@ -99,6 +100,7 @@ enum StatusText {
             case .inningsLimitReached(_, let limit):
                 summary.warnings.append("Reached the \(limit)-inning limit for the last 12 months")
             case .soreness(let level, let day):
+                guard includeSoreness else { continue }
                 let when = DayFormat.inSentence(day, today: today)
                 if level >= 2 {
                     summary.checkArm = "Soreness \(level) logged \(when). Any arm pain means stop throwing and see a doctor."

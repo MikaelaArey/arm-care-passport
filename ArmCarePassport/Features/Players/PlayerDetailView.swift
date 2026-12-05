@@ -12,6 +12,7 @@ struct PlayerDetailView: View {
     @State private var logging = false
     @State private var editingOuting: Outing?
     @State private var showingHistory = false
+    @State private var sharing = false
 
     var body: some View {
         // The player can be deleted from the Edit sheet while this page is still on screen.
@@ -47,7 +48,16 @@ struct PlayerDetailView: View {
         .navigationTitle(player.firstName)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
+            Button {
+                sharing = true
+            } label: {
+                Image(systemName: "square.and.arrow.up")
+            }
+            .accessibilityLabel("Share status")
             Button("Edit") { editingPlayer = true }
+        }
+        .sheet(isPresented: $sharing) {
+            ShareStatusView(player: player, today: today)
         }
         .sheet(isPresented: $editingPlayer) {
             PlayerEditView(player: player, onDeleted: { dismiss() })
