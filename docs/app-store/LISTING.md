@@ -60,11 +60,10 @@ Words already in the name (arm, care, passport) are indexed automatically, so th
 
 ## URLs
 
-- **Support:** https://<site>/support
-- **Marketing:** https://<site>
-- **Privacy policy:** https://<site>/privacy
+- **Support:** https://arm-care-passport.vercel.app/support
+- **Marketing:** https://arm-care-passport.vercel.app
+- **Privacy policy:** https://arm-care-passport.vercel.app/privacy
 
-Replace `<site>` with the address once `site/` is deployed.
 
 ## Other fields
 
