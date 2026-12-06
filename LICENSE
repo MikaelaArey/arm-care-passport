@@ -1,0 +1,10 @@
+Copyright (c) 2026 Mikaela Arey. All rights reserved.
+
+This software, including its source code, design, icon and documentation, is
+proprietary. No part of it may be copied, modified, distributed, sublicensed,
+sold, or used to provide a hosted service, in whole or in part, without prior
+written permission from the copyright holder.
+
+Pitch Smart is a program of Major League Baseball and USA Baseball. The rule
+numbers in Packages/PitchRules/Sources/PitchRules/Rules/pitchsmart.json are
+taken from their published recommendations at https://www.mlb.com/pitch-smart.
