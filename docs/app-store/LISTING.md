@@ -64,7 +64,6 @@ Words already in the name (arm, care, passport) are indexed automatically, so th
 - **Marketing:** https://arm-care-passport.vercel.app
 - **Privacy policy:** https://arm-care-passport.vercel.app/privacy
 
-
 ## Other fields
 
 - **Category:** Sports
