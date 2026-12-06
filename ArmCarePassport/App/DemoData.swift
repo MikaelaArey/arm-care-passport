@@ -11,6 +11,7 @@ import PitchRules
 ///   -openRules   open the rule sets list
 ///   -openShare   open the first player's share card
 ///   -openSettings open Settings
+///   -logPitches N pre-fill the Log Outing sheet's pitch count (for screenshots)
 enum DemoData {
     /// Each shortcut fires once per launch, so going back doesn't reopen the page.
     @MainActor static var openLogOnLaunch: Bool { once("-openLog") }
@@ -19,6 +20,12 @@ enum DemoData {
     @MainActor static var openRulesOnLaunch: Bool { once("-openRules") }
     @MainActor static var openShareOnLaunch: Bool { once("-openShare") }
     @MainActor static var openSettingsOnLaunch: Bool { once("-openSettings") }
+
+    static var prefillPitches: Int? {
+        let args = ProcessInfo.processInfo.arguments
+        guard let index = args.firstIndex(of: "-logPitches"), index + 1 < args.count else { return nil }
+        return Int(args[index + 1])
+    }
 
     @MainActor private static var used = Set<String>()
 

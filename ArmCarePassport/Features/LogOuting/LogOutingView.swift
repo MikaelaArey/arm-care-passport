@@ -220,6 +220,9 @@ struct LogOutingView: View {
         } else {
             applyDefaults()
             pitchFocused = true
+            #if DEBUG
+            if let prefill = DemoData.prefillPitches { pitches = prefill }
+            #endif
         }
     }
 
