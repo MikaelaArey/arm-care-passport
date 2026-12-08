@@ -19,9 +19,9 @@ struct ExpectedGroup: Sendable, CustomStringConvertible {
         return [
             ExpectedGroup(id: "7-8", minAge: 7, maxAge: 8, dailyMax: 50,
                           ranges: [(1, 20, 0), (21, 35, 1), (36, 50, 2)], innings: 60),
-            ExpectedGroup(id: "9-10", minAge: 9, maxAge: 10, dailyMax: 75, ranges: young, innings: nil),
-            ExpectedGroup(id: "11-12", minAge: 11, maxAge: 12, dailyMax: 85, ranges: young, innings: nil),
-            ExpectedGroup(id: "13-14", minAge: 13, maxAge: 14, dailyMax: 95, ranges: young, innings: nil),
+            ExpectedGroup(id: "9-10", minAge: 9, maxAge: 10, dailyMax: 75, ranges: young, innings: 80),
+            ExpectedGroup(id: "11-12", minAge: 11, maxAge: 12, dailyMax: 85, ranges: young, innings: 80),
+            ExpectedGroup(id: "13-14", minAge: 13, maxAge: 14, dailyMax: 95, ranges: young, innings: 100),
             ExpectedGroup(id: "15-16", minAge: 15, maxAge: 16, dailyMax: 95,
                           ranges: [(1, 30, 0), (31, 45, 1), (46, 60, 2), (61, 75, 3), (76, nil, 4)], innings: 100),
             ExpectedGroup(id: "17-18", minAge: 17, maxAge: 18, dailyMax: 105,
@@ -61,7 +61,7 @@ struct BoundaryCase: Sendable, CustomStringConvertible {
 @Suite("Pitch Smart JSON")
 struct RuleTableTests {
     @Test func loadsVersionAndSource() throws {
-        #expect(pitchSmart.version == 1)
+        #expect(pitchSmart.version == 2)
         #expect(pitchSmart.source == "https://www.mlb.com/pitch-smart")
         #expect(pitchSmart.sport == .baseball)
         #expect(pitchSmart.hasLimits)

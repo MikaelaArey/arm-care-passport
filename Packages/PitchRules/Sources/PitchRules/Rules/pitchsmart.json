@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "pitchsmart-baseball",
   "name": "Pitch Smart (MLB / USA Baseball)",
   "source": "https://www.mlb.com/pitch-smart",
@@ -35,8 +35,7 @@
         { "minPitches": 51, "maxPitches": 65, "days": 3 },
         { "minPitches": 66, "maxPitches": null, "days": 4 }
       ],
-      "inningsPer12Months": null,
-      "todo": "TODO: fill in the 12-month innings limit from https://www.mlb.com/pitch-smart"
+      "inningsPer12Months": 80
     },
     {
       "id": "11-12",
@@ -51,8 +50,7 @@
         { "minPitches": 51, "maxPitches": 65, "days": 3 },
         { "minPitches": 66, "maxPitches": null, "days": 4 }
       ],
-      "inningsPer12Months": null,
-      "todo": "TODO: fill in the 12-month innings limit from https://www.mlb.com/pitch-smart"
+      "inningsPer12Months": 80
     },
     {
       "id": "13-14",
@@ -67,8 +65,7 @@
         { "minPitches": 51, "maxPitches": 65, "days": 3 },
         { "minPitches": 66, "maxPitches": null, "days": 4 }
       ],
-      "inningsPer12Months": null,
-      "todo": "TODO: fill in the 12-month innings limit from https://www.mlb.com/pitch-smart"
+      "inningsPer12Months": 100
     },
     {
       "id": "15-16",
@@ -115,7 +112,7 @@
         { "minPitches": 106, "maxPitches": null, "days": 5 }
       ],
       "inningsPer12Months": null,
-      "todo": "TODO: fill in the 12-month innings limit from https://www.mlb.com/pitch-smart"
+      "todo": "TODO: 12-month innings limit not confirmed for ages 19-22 (the guideline sheet checked covers ages 7-14 only). Check https://www.mlb.com/pitch-smart before adding one"
     }
   ]
 }

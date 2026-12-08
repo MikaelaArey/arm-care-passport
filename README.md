@@ -27,4 +27,4 @@ Debug builds accept these launch arguments: `-demo` (sample players, skips onboa
 
 ## Editing the rules
 
-Edit `pitchsmart.json` and bump `version`. The 12-month innings limits for ages 9–14 and 19–22 are still `null` with a `"todo"` note. `RuleTableTests` checks the JSON against the published table, so update the test when you change the numbers.
+Edit `pitchsmart.json` and bump `version`. The 12-month innings limits come from the Pitch Smart guideline sheet: 60 (ages 7-8), 80 (9-12), 100 (13-18). Ages 19-22 is still `null` with a `"todo"` note, because no checked source gives a limit for that group. `RuleTableTests` checks the JSON against the published table, so update the test when you change the numbers.

@@ -235,8 +235,19 @@ struct InningsTests {
         #expect(evaluate([practice], today: monday, group: "7-8").innings.outs == 0)
     }
 
+    @Test func ages9to12Limit80() {
+        // 80 innings = 240 outs; warning from 80% = 192 outs.
+        for group in ["9-10", "11-12"] {
+            #expect(evaluate([game(day(-5), 40, outs: 191)], today: monday, group: group).warnings.isEmpty)
+            #expect(evaluate([game(day(-5), 40, outs: 192)], today: monday, group: group).warnings
+                == [.inningsNearLimit(outs: 192, limit: 80)])
+            #expect(evaluate([game(day(-5), 40, outs: 240)], today: monday, group: group).warnings
+                == [.inningsLimitReached(outs: 240, limit: 80)])
+        }
+    }
+
     @Test func todoGroupsHaveNoLimitOrWarning() {
-        let evaluation = evaluate([game(day(-5), 40, outs: 900)], today: monday, group: "9-10")
+        let evaluation = evaluate([game(day(-5), 40, outs: 900)], today: monday, group: "19-22")
         #expect(evaluation.innings.limit == nil)
         #expect(evaluation.warnings.isEmpty)
     }
