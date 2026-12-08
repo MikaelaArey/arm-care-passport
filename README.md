@@ -16,6 +16,7 @@ Native iOS (SwiftUI + SwiftData, iOS 17+). Apple frameworks only: no backend, no
 | `scripts/test.sh` | Runs the rules tests, then the app tests in the iPhone simulator. |
 | `site/` | Marketing, support and privacy pages, live at https://arm-care-passport.vercel.app (deploy: `cd site && vercel deploy --prod`). |
 | `docs/app-store/` | App Store listing copy, App Privacy answers and screenshots. |
+| `scripts/release.sh` | Tests, archives and exports an App Store-signed `.ipa` to `build/export` (`--upload` sends it to App Store Connect). |
 | `scripts/make_icon.swift` | Draws the app icon: `swift scripts/make_icon.swift ArmCarePassport/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png` |
 
 ## Running
