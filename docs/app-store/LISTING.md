@@ -1,5 +1,7 @@
 # Arm Care Passport App Store listing
 
+App Store Connect app ID 6844634775. Version 1.0 (build 202612081206) submitted 2026-12-08, release after approval.
+
 Bundle ID `com.mikaelaarey.armcarepassport` · SKU `arm-care-passport-ios-1` · iPhone only
 
 ## Name and subtitle
@@ -69,7 +71,8 @@ Words already in the name (arm, care, passport) are indexed automatically, so th
 - **Category:** Sports
 - **Price:** Free, in all territories except mainland China, matching your other apps.
 - **Copyright:** 2026 Mikaela Arey
-- **Age rating:** 4+. Every questionnaire answer is None or No: no user-generated content, no web access, no ads.
+- **Age rating:** 4+ (Apple's result). Every questionnaire answer is None or No, except Health or Wellness Topics = Yes, because the app gives Pitch Smart injury-prevention guidance and says to see a doctor for arm pain.
+- **Content rights:** doesn't use third-party content. **Encryption:** none beyond Apple's (`ITSAppUsesNonExemptEncryption = NO`).
 
 ## App Review notes
 
